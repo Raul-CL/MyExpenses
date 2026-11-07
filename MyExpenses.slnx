@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="MyExpenses.IntegrationTests/MyExpenses.IntegrationTests.csproj" />
+    <Project Path="MyExpenses.UnitTests/MyExpenses.UnitTests.csproj" />
+  </Folder>
+  <Project Path="MyExpenses.API/MyExpenses.API.csproj" />
+  <Project Path="MyExpenses.Application/MyExpenses.Application.csproj" />
+  <Project Path="MyExpenses.Domain/MyExpenses.Domain.csproj" />
+  <Project Path="MyExpenses.Infrastructure/MyExpenses.Infrastructure.csproj" />
+</Solution>
