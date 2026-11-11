@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>f00116d4-b11e-4f4f-a41f-6b42b2407761</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MyExpenses.Domain\MyExpenses.Domain.csproj" />
+    <ProjectReference Include="..\MyExpenses.Infrastructure\MyExpenses.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
