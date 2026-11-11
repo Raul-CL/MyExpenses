@@ -1,15 +1,15 @@
 ﻿namespace MyExpenses.Domain.Entities;
 
-public class User(string name, string email, string password)
+public class User(string name, string email, string passwordHash)
 {
-    public int Id { get; set; }
+    public int Id { get; private set; }
     public string Name { get; } = string.IsNullOrWhiteSpace(name)
-        ? name
-        : throw new ArgumentException(nameof(name), "El nombre es obligatorio");
+        ? throw new ArgumentException("El nombre es obligatorio", nameof(name))
+        : name;
     public string Email { get; } = string.IsNullOrWhiteSpace(email)
-        ? email
-        : throw new ArgumentException(nameof(email), "El email es obligatorio");
-    public string Password { get; } = string.IsNullOrWhiteSpace(password)
-        ? password
-        : throw new ArgumentException(nameof(password), "El password es obligatorio");
+        ? throw new ArgumentException("El email es obligatorio", nameof(email))
+        : email;
+    public string PasswordHash { get; } = string.IsNullOrWhiteSpace(passwordHash)
+        ? throw new ArgumentException("El password es obligatorio", nameof(passwordHash))
+        : passwordHash;
 }

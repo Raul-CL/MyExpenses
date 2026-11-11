@@ -7,11 +7,11 @@ public class Budget(
     int categoryId,
     int userId)
 {
-    public int Id { get; set; }
+    public int Id { get; private set; }
     public int Year { get; } = year > 0
         ? year
         : throw new ArgumentOutOfRangeException(nameof(year), "Año debe de ser mayor a 0");
-    public int Month { get; } = month >= 1 && month <= 12 
+    public int Month { get; } = month is >= 1 and <= 12 
         ? month
         : throw new ArgumentOutOfRangeException(nameof(month), "Mes debe de ser un valor entre 1 y 12");
     public decimal Limit { get; } = limit > 0
