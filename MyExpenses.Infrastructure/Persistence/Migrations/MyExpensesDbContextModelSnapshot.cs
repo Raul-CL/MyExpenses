@@ -78,6 +78,38 @@ namespace MyExpenses.Infrastructure.Persistence.Migrations
                         .HasFilter("[UserId] IS NOT NULL");
 
                     b.ToTable("Categories", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Exclusivo de Supermercado",
+                            Name = "Comida"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Gasolina, Uber y transporte público",
+                            Name = "Transporte"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Membresía del gimnasio",
+                            Name = "Gimnasio"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Comida fuera de casa",
+                            Name = "Restaurantes"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "Pagos plataformas Netflix, Amazon, etc.",
+                            Name = "Suscripciónes"
+                        });
                 });
 
             modelBuilder.Entity("MyExpenses.Domain.Entities.Movement", b =>
