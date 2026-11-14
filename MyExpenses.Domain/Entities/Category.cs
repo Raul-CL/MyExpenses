@@ -3,11 +3,11 @@
 public class Category(string name, string? description, int? userId)
 {
     public int Id { get; private set; }
-    public string Name { get; } = string.IsNullOrWhiteSpace(name)
+    public string Name { get; private set; } = string.IsNullOrWhiteSpace(name)
         ? throw new ArgumentException("El name es obligatorio", nameof(name))
         : name;
-    public string? Description { get; } = description;
-    public int? UserId { get; } = userId > 0 
+    public string? Description { get; private set; } = description;
+    public int? UserId { get; private set; } = userId > 0 
         ? userId 
         : throw new ArgumentOutOfRangeException(nameof(userId), "Id de categoria invalida."); 
 }
