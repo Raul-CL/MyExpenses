@@ -109,6 +109,12 @@ namespace MyExpenses.Infrastructure.Persistence.Migrations
                             Id = 5,
                             Description = "Pagos plataformas Netflix, Amazon, etc.",
                             Name = "Suscripciónes"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "Ingresos por salario",
+                            Name = "Salario"
                         });
                 });
 
