@@ -7,7 +7,7 @@ public class Category(string name, string? description, int? userId)
         ? throw new ArgumentException("El name es obligatorio", nameof(name))
         : name;
     public string? Description { get; private set; } = description;
-    public int? UserId { get; private set; } = userId > 0 
-        ? userId 
-        : throw new ArgumentOutOfRangeException(nameof(userId), "Id de categoria invalida."); 
+    public int? UserId { get; private set; } = userId is null or > 0
+        ? userId
+        : throw new ArgumentOutOfRangeException(nameof(userId), "Id de usuario inválido.");
 }
