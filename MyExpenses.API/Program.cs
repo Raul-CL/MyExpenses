@@ -1,40 +1,50 @@
 using Microsoft.EntityFrameworkCore;
 using MyExpenses.Infrastructure.Persistence;
+using System.Diagnostics;
 
-namespace API
+namespace MyExpenses.API;
+
+public class Program
 {
-    public class Program
+    public static void Main(string[] args)
     {
-        public static void Main(string[] args)
+        var builder = WebApplication.CreateBuilder(args);        
+
+        builder.Services.AddControllers();        
+        builder.Services.AddOpenApi();
+
+        builder.Services.AddDbContext<MyExpensesDbContext>(options => 
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+        
+        var app = builder.Build();
+
+        app.Use(async (context, next) =>
         {
-            var builder = WebApplication.CreateBuilder(args);
+            var stopwatch = Stopwatch.StartNew();
 
-            // Add services to the container.
+            await next(context);
 
-            builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
-
-            builder.Services.AddDbContext<MyExpensesDbContext>(options => 
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-            
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                app.MapOpenApi();
-            }
-
-            app.UseHttpsRedirection();
-
-            app.UseAuthorization();
-
-
-            app.MapControllers();
-
-            app.Run();
+            app.Logger.LogInformation("{Method} {Path} respondió {StatusCode} en {Elapsed} ms",
+                context.Request.Method, 
+                context.Request.Path, 
+                context.Response.StatusCode,
+                stopwatch.Elapsed.TotalMilliseconds);
+        });
+        
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapOpenApi();
         }
+
+        app.UseHttpsRedirection();
+
+        app.UseAuthorization();
+
+        app.MapControllers();
+
+        app.Logger.LogInformation("Iniciando {Name} en el entorno {Environment}",
+            app.Configuration["App:Name"], app.Environment.EnvironmentName);
+
+        app.Run();
     }
 }

@@ -20,4 +20,8 @@
     <ProjectReference Include="..\MyExpenses.Infrastructure\MyExpenses.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Controllers\" />
+  </ItemGroup>
+
 </Project>
