@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using MyExpenses.Application.Categories;
+using MyExpenses.Application.Services;
 using MyExpenses.Infrastructure.Persistence;
 using System.Diagnostics;
 
@@ -15,6 +17,7 @@ public class Program
 
         builder.Services.AddDbContext<MyExpensesDbContext>(options => 
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+        builder.Services.AddScoped<ICategoryService, CategoryServices>();
         
         var app = builder.Build();
 
