@@ -11,7 +11,7 @@ POST {{baseUrl}}/api/categories
 Content-Type: application/json
 
 {
-  "name": "Mascotas",
+  "name": "",
   "description": "Comida y veterinario"
 }
 

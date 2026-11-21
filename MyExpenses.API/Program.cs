@@ -37,6 +37,7 @@ public class Program
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
+            app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "MyExpenses Api v1"));
         }
 
         app.UseHttpsRedirection();
