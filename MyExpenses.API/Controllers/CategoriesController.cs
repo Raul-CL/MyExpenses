@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyExpenses.Application.Categories;
+using MyExpenses.Application.Common;
 
 namespace MyExpenses.API.Controllers;
 
@@ -13,5 +14,30 @@ public class CategoriesController(ICategoryService categoryService) : Controller
     {
         var categories = await categoryService.GetAllAsync(cancellationToken);
         return Ok(categories);
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<CategoryResponse>> GetById(int id, CancellationToken cancellationToken)
+    {
+        var category = await categoryService.GetByIdAsync(id, cancellationToken);
+        return category is null ? NotFound() : Ok(category);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<CategoryResponse>> Create(CreateCategoryRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var category = await categoryService.CreateAsync(request, cancellationToken);
+            return CreatedAtAction(nameof(GetById), new { id = category.Id }, category);
+        }
+        catch(ConflictException ex)
+        {
+           return Conflict(new ProblemDetails { Title = "Conflicto", Detail = ex.Message, Status = 409 });
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new ProblemDetails { Title = "Datos inválidos", Detail = ex.Message, Status = 400 });
+        }
     }
 }
