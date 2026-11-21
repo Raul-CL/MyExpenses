@@ -40,4 +40,36 @@ public class CategoriesController(ICategoryService categoryService) : Controller
             return BadRequest(new ProblemDetails { Title = "Datos inválidos", Detail = ex.Message, Status = 400 });
         }
     }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, UpdateCategoryRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var updated = await categoryService.UpdateAsync(id, request, cancellationToken);
+            return updated ? NoContent() : NotFound();
+        }
+        catch (ConflictException ex)
+        {
+            return Conflict(new ProblemDetails { Title = "Conflicto", Detail = ex.Message, Status = 409 });
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new ProblemDetails { Title = "Datos inválidos", Detail = ex.Message, Status = 400 });
+        }
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var deleted = await categoryService.DeleteAsync(id, cancellationToken);
+            return deleted ? NoContent() : NotFound();
+        }
+        catch (ConflictException ex)
+        {
+            return Conflict(new ProblemDetails { Title = "Conflicto", Detail = ex.Message, Status = 409 });
+        }
+    }
 }

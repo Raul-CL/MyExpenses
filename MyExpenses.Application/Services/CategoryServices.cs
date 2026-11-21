@@ -41,4 +41,45 @@ public class CategoryServices(MyExpensesDbContext db) : ICategoryService
 
         return new CategoryResponse(category.Id, category.Name, category.Description, false);
     }
+
+    public async Task<bool> UpdateAsync(int id, UpdateCategoryRequest request, CancellationToken cancellationToken)
+    {
+        const int currentUserId = 1;
+
+        var category = await db.Categories
+            .FirstOrDefaultAsync(c => c.Id == id && c.UserId == currentUserId, cancellationToken);
+
+        if (category is null)
+            return false;
+
+        var exists = await db.Categories
+            .AnyAsync(c => c.UserId == currentUserId && c.Name == request.Name && c.Id != id, cancellationToken);
+
+        if(exists)
+            throw new ConflictException($"Ya existe una categoría llamada '{request.Name}'.");
+
+        category.Update(request.Name, request.Description);
+        await db.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)
+    {
+        const int currentUserId = 1; // Temporal: en la semana 5 vendrá del token JWT
+
+        var category = await db.Categories
+            .FirstOrDefaultAsync(c => c.Id == id && c.UserId == currentUserId, cancellationToken);
+
+        if (category is null)
+            return false;
+
+        var hasMovements = await db.Movements.AnyAsync(m => m.CategoryId == id, cancellationToken);
+
+        if (hasMovements)
+            throw new ConflictException("No se puede eliminar una categoría que tiene movimientos.");
+
+        db.Categories.Remove(category);
+        await db.SaveChangesAsync(cancellationToken);
+        return true;
+    }
 }

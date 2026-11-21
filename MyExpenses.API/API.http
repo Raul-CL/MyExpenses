@@ -32,3 +32,15 @@ Content-Type: application/json
   "name": "",
   "description": "Sin nombre"
 }
+
+### Editar una categoría
+PUT {{baseUrl}}/api/categories/18
+Content-Type: application/json
+
+{
+  "name": "Mascotas",
+  "description": "Comida, veterinario y accesorios"
+}
+
+### Borrar una categoría
+DELETE {{baseUrl}}/api/categories/18
