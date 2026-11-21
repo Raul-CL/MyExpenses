@@ -10,4 +10,11 @@ public class Category(string name, string? description, int? userId)
     public int? UserId { get; private set; } = userId is null or > 0
         ? userId
         : throw new ArgumentOutOfRangeException(nameof(userId), "Id de usuario inválido.");
+    public void Update(string name, string? description)
+    {
+        Name = string.IsNullOrWhiteSpace(name)
+            ? throw new ArgumentException("El nombre es obligatorio", nameof(name))
+            : name;
+        Description = description;
+    }
 }

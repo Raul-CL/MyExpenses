@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using MyExpenses.Application.Categories;
+using MyExpenses.Application.Services;
 using MyExpenses.Infrastructure.Persistence;
 using System.Diagnostics;
 
@@ -15,6 +17,7 @@ public class Program
 
         builder.Services.AddDbContext<MyExpensesDbContext>(options => 
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+        builder.Services.AddScoped<ICategoryService, CategoryServices>();
         
         var app = builder.Build();
 
@@ -34,6 +37,7 @@ public class Program
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
+            app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "MyExpenses Api v1"));
         }
 
         app.UseHttpsRedirection();

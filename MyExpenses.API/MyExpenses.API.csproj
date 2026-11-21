@@ -13,15 +13,13 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MyExpenses.Application\MyExpenses.Application.csproj" />
     <ProjectReference Include="..\MyExpenses.Domain\MyExpenses.Domain.csproj" />
     <ProjectReference Include="..\MyExpenses.Infrastructure\MyExpenses.Infrastructure.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\" />
   </ItemGroup>
 
 </Project>
