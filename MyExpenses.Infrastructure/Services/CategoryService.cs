@@ -6,7 +6,7 @@ using MyExpenses.Infrastructure.Persistence;
 
 namespace MyExpenses.Application.Services;
 
-public class CategoryServices(MyExpensesDbContext db) : ICategoryService
+public class CategoryService(MyExpensesDbContext db) : ICategoryService
 {    
     public async Task<IReadOnlyList<CategoryResponse>> GetAllAsync(CancellationToken cancellationToken)
     {
@@ -65,7 +65,7 @@ public class CategoryServices(MyExpensesDbContext db) : ICategoryService
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)
     {
-        const int currentUserId = 1; // Temporal: en la semana 5 vendrá del token JWT
+        const int currentUserId = 1;
 
         var category = await db.Categories
             .FirstOrDefaultAsync(c => c.Id == id && c.UserId == currentUserId, cancellationToken);

@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using MyExpenses.Application.Categories;
+using MyExpenses.Application.Movements;
 using MyExpenses.Application.Services;
 using MyExpenses.Infrastructure.Persistence;
+using MyExpenses.Infrastructure.Services;
 using System.Diagnostics;
 
 namespace MyExpenses.API;
@@ -17,7 +19,8 @@ public class Program
 
         builder.Services.AddDbContext<MyExpensesDbContext>(options => 
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-        builder.Services.AddScoped<ICategoryService, CategoryServices>();
+        builder.Services.AddScoped<ICategoryService, CategoryService>();
+        builder.Services.AddScoped<IMovementService, MovementService>();
         
         var app = builder.Build();
 

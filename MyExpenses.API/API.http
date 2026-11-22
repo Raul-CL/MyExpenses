@@ -44,3 +44,9 @@ Content-Type: application/json
 
 ### Borrar una categoría
 DELETE {{baseUrl}}/api/categories/18
+
+### Todos los movimientos
+GET {{baseUrl}}/api/movements
+
+### Gastos de comida
+GET {{baseUrl}}/api/movements?categoryId=1&movementType=2

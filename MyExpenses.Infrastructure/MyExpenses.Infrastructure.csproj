@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MyExpenses.Application\MyExpenses.Application.csproj" />
     <ProjectReference Include="..\MyExpenses.Domain\MyExpenses.Domain.csproj" />
   </ItemGroup>
 
