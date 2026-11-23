@@ -50,3 +50,9 @@ GET {{baseUrl}}/api/movements
 
 ### Gastos de comida
 GET {{baseUrl}}/api/movements?categoryId=1&movementType=2
+
+### Primera página de 3
+GET {{baseUrl}}/api/movements?page=1&pageSize=3
+
+### Segunda página de 3
+GET {{baseUrl}}/api/movements?page=2&pageSize=3

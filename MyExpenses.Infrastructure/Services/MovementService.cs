@@ -8,8 +8,8 @@ using MyExpenses.Infrastructure.Persistence;
 namespace MyExpenses.Infrastructure.Services;
 
 public class MovementService(MyExpensesDbContext db) : IMovementService
-{    
-    public async Task<IReadOnlyList<MovementResponse>> GetAllAsync(MovementFilter filter, CancellationToken cancellationToken)
+{
+    public async Task<PagedResult<MovementResponse>> GetAllAsync(MovementFilter filter, CancellationToken cancellationToken)
     {
         const int currentUserId = 1;
 
@@ -30,12 +30,19 @@ public class MovementService(MyExpensesDbContext db) : IMovementService
         if (filter.PaymentMethod is not null)
             query = query.Where(m => m.PaymentMethod == filter.PaymentMethod);
 
-        return await query
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var items = await query
             .OrderByDescending(m => m.Date)
+            .ThenByDescending(m => m.Id)
+            .Skip((filter.Page - 1) * filter.PageSize)
+            .Take(filter.PageSize)
             .Join(db.Categories, m => m.CategoryId, c => c.Id,
                 (m, c) => new MovementResponse(m.Id, m.Amount, m.Date, m.Description, m.Notes,
                     m.MovementType, m.PaymentMethod, m.CategoryId, c.Name))
             .ToListAsync(cancellationToken);
+
+        return new PagedResult<MovementResponse>(items, filter.Page, filter.PageSize, totalCount);
     }
 
     public async Task<MovementResponse> CreateAsync(CreateMovementRequest request, CancellationToken cancellationToken)
