@@ -18,14 +18,8 @@ public class MovementsController(IMovementService movementService) : ControllerB
     [HttpPost]
     public async Task<ActionResult<MovementResponse>> Create(CreateMovementRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var movement = await movementService.CreateAsync(request, cancellationToken);
-            return Created($"api/movements/{movement.Id}", movement);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new ProblemDetails { Title = "Datos inválidos", Detail = ex.Message, Status = 400 });
-        }
+
+        var movement = await movementService.CreateAsync(request, cancellationToken);
+        return Created($"api/movements/{movement.Id}", movement);        
     }
 }
