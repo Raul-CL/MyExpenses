@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MyExpenses.Domain\MyExpenses.Domain.csproj" />
-    <ProjectReference Include="..\MyExpenses.Infrastructure\MyExpenses.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

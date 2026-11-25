@@ -1,7 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using MyExpenses.API.Errors;
 using MyExpenses.Application.Categories;
+using MyExpenses.Application.Movements;
 using MyExpenses.Application.Services;
 using MyExpenses.Infrastructure.Persistence;
+using MyExpenses.Infrastructure.Services;
 using System.Diagnostics;
 
 namespace MyExpenses.API;
@@ -17,7 +20,11 @@ public class Program
 
         builder.Services.AddDbContext<MyExpensesDbContext>(options => 
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-        builder.Services.AddScoped<ICategoryService, CategoryServices>();
+        builder.Services.AddScoped<ICategoryService, CategoryService>();
+        builder.Services.AddScoped<IMovementService, MovementService>();
+
+        builder.Services.AddProblemDetails();
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
         
         var app = builder.Build();
 
@@ -33,7 +40,9 @@ public class Program
                 context.Response.StatusCode,
                 stopwatch.Elapsed.TotalMilliseconds);
         });
-        
+
+        app.UseExceptionHandler();
+
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
