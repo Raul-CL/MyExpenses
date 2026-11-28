@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using MyExpenses.API.Errors;
 using MyExpenses.Application.Categories;
 using MyExpenses.Application.Movements;
+using MyExpenses.Application.Reports;
 using MyExpenses.Application.Services;
 using MyExpenses.Infrastructure.Persistence;
 using MyExpenses.Infrastructure.Services;
@@ -22,6 +23,7 @@ public class Program
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
         builder.Services.AddScoped<ICategoryService, CategoryService>();
         builder.Services.AddScoped<IMovementService, MovementService>();
+        builder.Services.AddScoped<IReportService, ReportService>();
 
         builder.Services.AddProblemDetails();
         builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
