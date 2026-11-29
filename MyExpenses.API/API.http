@@ -56,3 +56,9 @@ GET {{baseUrl}}/api/movements?page=1&pageSize=3
 
 ### Segunda página de 3
 GET {{baseUrl}}/api/movements?page=2&pageSize=3
+
+### Resumen de noviembre
+GET {{baseUrl}}/api/reports/monthly-summary?year=2026&month=11
+
+### Mes inválido
+GET {{baseUrl}}/api/reports/monthly-summary?year=2026&month=13
