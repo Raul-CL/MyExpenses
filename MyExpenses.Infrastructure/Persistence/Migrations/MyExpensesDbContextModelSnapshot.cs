@@ -158,7 +158,9 @@ namespace MyExpenses.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "Date");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("UserId", "Date"), new[] { "MovementType", "Amount", "CategoryId" });
 
                     b.ToTable("Movements", (string)null);
                 });

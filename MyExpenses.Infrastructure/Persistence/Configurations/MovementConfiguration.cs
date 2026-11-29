@@ -22,5 +22,8 @@ public class MovementConfiguration : IEntityTypeConfiguration<Movement>
         builder.HasOne<User>().WithMany()
             .HasForeignKey(m => m.UserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasIndex(m => new { m.UserId, m.Date })
+            .IncludeProperties(m => new { m.MovementType, m.Amount, m.CategoryId });
     }
 }
