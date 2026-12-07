@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MyExpenses.API.Errors;
+using MyExpenses.Application.Auth;
 using MyExpenses.Application.Categories;
 using MyExpenses.Application.Movements;
 using MyExpenses.Application.Reports;
 using MyExpenses.Application.Services;
+using MyExpenses.Domain.Entities;
 using MyExpenses.Infrastructure.Persistence;
 using MyExpenses.Infrastructure.Services;
 using System.Diagnostics;
@@ -24,6 +27,8 @@ public class Program
         builder.Services.AddScoped<ICategoryService, CategoryService>();
         builder.Services.AddScoped<IMovementService, MovementService>();
         builder.Services.AddScoped<IReportService, ReportService>();
+        builder.Services.AddScoped<IAuthService, AuthService>();
+        builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 
         builder.Services.AddProblemDetails();
         builder.Services.AddExceptionHandler<GlobalExceptionHandler>();

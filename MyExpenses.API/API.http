@@ -62,3 +62,33 @@ GET {{baseUrl}}/api/reports/monthly-summary?year=2026&month=11
 
 ### Mes inválido
 GET {{baseUrl}}/api/reports/monthly-summary?year=2026&month=13
+
+### Registrar usuario
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Raúl",
+  "email": "Raul.Corral@MyExpenses.com",
+  "password": "MiClaveSegura123"
+}
+
+### Correo duplicado (con otras mayúsculas)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Otro",
+  "email": "raul.corral@myexpenses.com",
+  "password": "OtraClave123"
+}
+
+### Contraseña corta
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Prueba",
+  "email": "prueba@myexpenses.com",
+  "password": "123"
+}
