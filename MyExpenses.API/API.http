@@ -92,3 +92,48 @@ Content-Type: application/json
   "email": "prueba@myexpenses.com",
   "password": "123"
 }
+
+### Login correcto
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "raul.corral@myexpenses.com",
+  "password": "MiClaveSegura123"
+}
+
+### Login con mayúsculas
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "RAUL.CORRAL@MyExpenses.com",
+  "password": "MiClaveSegura123"
+}
+
+### Contraseña incorrecta
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "raul.corral@myexpenses.com",
+  "password": "otra"
+}
+
+### Correo no registrado
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "nadie@myexpenses.com",
+  "password": "MiClaveSegura123"
+}
+
+### Sin contraseña
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "raul.corral@myexpenses.com",
+  "password": ""
+}

@@ -13,4 +13,11 @@ public class AuthController(IAuthService authService) : ControllerBase
         var user = await authService.RegisterAsync(request, cancellationToken);
         return StatusCode(StatusCodes.Status201Created, user);
     }
+
+    [HttpPost("login")]
+    public async Task<ActionResult<LoginResponse>> Login(LoginRequest request, CancellationToken cancellationToken)
+    {
+        var response = await authService.LoginAsync(request, cancellationToken);
+        return Ok(response);
+    }
 }

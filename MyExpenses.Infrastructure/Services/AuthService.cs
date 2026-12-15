@@ -8,7 +8,7 @@ using MyExpenses.Infrastructure.Persistence;
 
 namespace MyExpenses.Infrastructure.Services;
 
-public class AuthService(MyExpensesDbContext db, IPasswordHasher<User> passwordHasher) : IAuthService
+public class AuthService(MyExpensesDbContext db, IPasswordHasher<User> passwordHasher, ITokenService tokenService) : IAuthService
 {
     public async Task<UserResponse> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken)
     {
@@ -26,5 +26,29 @@ public class AuthService(MyExpensesDbContext db, IPasswordHasher<User> passwordH
         await db.SaveChangesAsync(cancellationToken);
 
         return new UserResponse(user.Id, user.Name, user.Email);
+    }
+
+    public async Task<LoginResponse> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
+    {
+        const string invalidCredentials = "Correo o contraseña incorrectos.";
+
+        var email = request.Email.Trim().ToLowerInvariant();
+
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email, cancellationToken);
+        if (user is null)
+            throw new UnauthorizedException(invalidCredentials);
+
+        var result = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
+
+        if (result == PasswordVerificationResult.Failed)
+            throw new UnauthorizedException(invalidCredentials);
+
+        if (result == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.UpdatePasswordHash(passwordHasher.HashPassword(user, request.Password));
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        return tokenService.CreateToken(user);
     }
 }
