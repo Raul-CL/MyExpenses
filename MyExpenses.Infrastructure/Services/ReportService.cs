@@ -1,14 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using MyExpenses.Application.Common;
 using MyExpenses.Application.Reports;
 using MyExpenses.Infrastructure.Persistence;
 
 namespace MyExpenses.Infrastructure.Services;
 
-public class ReportService(MyExpensesDbContext db) : IReportService
+public class ReportService(MyExpensesDbContext db, ICurrentUserService currentUser) : IReportService
 {
     public async Task<IReadOnlyList<MonthlySummaryItem>> GetMonthlySummaryAsync(int year, int month, CancellationToken cancellationToken)
     {
-        const int currentUserId = 1;
+        var currentUserId = currentUser.UserId;
 
         return await db.Database
             .SqlQuery<MonthlySummaryItem>(

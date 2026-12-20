@@ -1,4 +1,6 @@
-﻿namespace MyExpenses.Application.Reports;
+﻿using MyExpenses.Application.Common;
+
+namespace MyExpenses.Application.Reports;
 
 public interface IReportService
 {
