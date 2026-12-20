@@ -23,13 +23,21 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        var builder = WebApplication.CreateBuilder(args);        
+        var builder = WebApplication.CreateBuilder(args);
+        var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 
         builder.Services.AddControllers();        
         builder.Services.AddOpenApi();
 
         builder.Services.AddDbContext<MyExpensesDbContext>(options => 
-            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));        
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("Frontend", policy =>
+                policy.WithOrigins(allowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod());
+        });
         builder.Services.AddScoped<ICategoryService, CategoryService>();
         builder.Services.AddScoped<IMovementService, MovementService>();
         builder.Services.AddScoped<IReportService, ReportService>();
@@ -42,9 +50,9 @@ public class Program
         builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
         builder.Services.AddOptions<JwtOptions>()
-        .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
-        .Validate(o => o.Key.Length >= 32, "Jwt:Key debe tener al menos 32 caracteres.")
-        .ValidateOnStart();
+            .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
+            .Validate(o => o.Key.Length >= 32, "Jwt:Key debe tener al menos 32 caracteres.")
+            .ValidateOnStart();
 
         builder.Services.AddSingleton<ITokenService, TokenService>();
 
@@ -100,6 +108,8 @@ public class Program
         }
 
         app.UseHttpsRedirection();
+
+        app.UseCors("Frontend");
 
         app.UseAuthentication();
         app.UseAuthorization();

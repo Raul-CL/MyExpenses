@@ -170,3 +170,15 @@ Authorization: Bearer {{login.response.body.$.accessToken}}
 ### Mes inválido (400)
 GET {{baseUrl}}/api/reports/monthly-summary?year=2026&month=13
 Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### CORS: preflight desde Angular (permitido)
+OPTIONS {{baseUrl}}/api/categories
+Origin: http://localhost:4200
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+
+### CORS: preflight desde otro sitio (no permitido)
+OPTIONS {{baseUrl}}/api/categories
+Origin: http://sitio-malicioso.com
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
