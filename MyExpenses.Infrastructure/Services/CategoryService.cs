@@ -4,13 +4,16 @@ using MyExpenses.Application.Common;
 using MyExpenses.Domain.Entities;
 using MyExpenses.Infrastructure.Persistence;
 
-namespace MyExpenses.Application.Services;
+namespace MyExpenses.Infrastructure.Services;
 
-public class CategoryService(MyExpensesDbContext db) : ICategoryService
+public class CategoryService(MyExpensesDbContext db, ICurrentUserService currentUser) : ICategoryService
 {    
     public async Task<IReadOnlyList<CategoryResponse>> GetAllAsync(CancellationToken cancellationToken)
     {
+        var userId = currentUser.UserId;
+
         return await db.Categories
+            .Where(c => c.UserId == null || c.UserId == userId)
             .OrderBy(c => c.Name)
             .Select(c => new CategoryResponse(c.Id, c.Name, c.Description, c.UserId == null))
             .ToListAsync(cancellationToken);
@@ -18,15 +21,17 @@ public class CategoryService(MyExpensesDbContext db) : ICategoryService
 
     public async Task<CategoryResponse?> GetByIdAsync(int id, CancellationToken cancellationToken)
     {
+        var userId = currentUser.UserId;
+
         return await db.Categories
-            .Where(c => c.Id == id)
+            .Where(c => c.Id == id && (c.UserId == null || c.UserId == userId))
             .Select(c => new CategoryResponse(c.Id, c.Name, c.Description, c.UserId == null))
             .FirstOrDefaultAsync(cancellationToken);
     }
 
     public async Task<CategoryResponse> CreateAsync(CreateCategoryRequest request, CancellationToken cancellationToken)
     {
-        const int currentUserId = 1;
+        var currentUserId = currentUser.UserId;
 
         var exists = await db.Categories
             .AnyAsync(c => c.UserId == currentUserId && c.Name == request.Name, cancellationToken);
@@ -44,7 +49,7 @@ public class CategoryService(MyExpensesDbContext db) : ICategoryService
 
     public async Task<bool> UpdateAsync(int id, UpdateCategoryRequest request, CancellationToken cancellationToken)
     {
-        const int currentUserId = 1;
+        var currentUserId = currentUser.UserId;
 
         var category = await db.Categories
             .FirstOrDefaultAsync(c => c.Id == id && c.UserId == currentUserId, cancellationToken);
@@ -65,7 +70,7 @@ public class CategoryService(MyExpensesDbContext db) : ICategoryService
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)
     {
-        const int currentUserId = 1;
+        var currentUserId = currentUser.UserId;
 
         var category = await db.Categories
             .FirstOrDefaultAsync(c => c.Id == id && c.UserId == currentUserId, cancellationToken);

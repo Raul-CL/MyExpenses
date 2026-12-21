@@ -7,11 +7,11 @@ using MyExpenses.Infrastructure.Persistence;
 
 namespace MyExpenses.Infrastructure.Services;
 
-public class MovementService(MyExpensesDbContext db) : IMovementService
+public class MovementService(MyExpensesDbContext db, ICurrentUserService currentUser) : IMovementService
 {
     public async Task<PagedResult<MovementResponse>> GetAllAsync(MovementFilter filter, CancellationToken cancellationToken)
     {
-        const int currentUserId = 1;
+        var currentUserId = currentUser.UserId;
 
         var query = db.Movements.Where(m => m.UserId == currentUserId);
 
@@ -47,7 +47,7 @@ public class MovementService(MyExpensesDbContext db) : IMovementService
 
     public async Task<MovementResponse> CreateAsync(CreateMovementRequest request, CancellationToken cancellationToken)
     {
-        const int currentUserId = 1;
+        var currentUserId = currentUser.UserId;
 
         var categoryName = await db.Categories
             .Where(c => c.Id == request.CategoryId && (c.UserId == null || c.UserId == currentUserId))

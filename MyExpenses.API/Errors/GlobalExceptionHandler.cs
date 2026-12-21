@@ -12,6 +12,7 @@ public class GlobalExceptionHandler(
     {
         var (status, title) = exception switch
         {
+            UnauthorizedException => (StatusCodes.Status401Unauthorized, "No autorizado"),
             ConflictException => (StatusCodes.Status409Conflict, "Conflicto"),
             ArgumentException => (StatusCodes.Status400BadRequest, "Datos invalidos"),
             _ => (StatusCodes.Status500InternalServerError, "Error interno del servidor")

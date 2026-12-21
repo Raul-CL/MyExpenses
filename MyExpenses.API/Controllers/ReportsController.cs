@@ -18,6 +18,5 @@ public class ReportsController(IReportService reportService) : ControllerBase
     {
         var summary = await reportService.GetMonthlySummaryAsync(year, month, cancellationToken);
         return Ok(summary);
-    }
-   
+    }   
 }

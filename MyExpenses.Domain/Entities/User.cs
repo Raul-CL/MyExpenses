@@ -12,4 +12,11 @@ public class User(string name, string email, string passwordHash)
     public string PasswordHash { get; private set; } = string.IsNullOrWhiteSpace(passwordHash)
         ? throw new ArgumentException("El password es obligatorio", nameof(passwordHash))
         : passwordHash;
+
+    public void UpdatePasswordHash(string passwordHash)
+    {
+        PasswordHash = string.IsNullOrWhiteSpace(passwordHash)
+            ? throw new ArgumentException("El hash es obligatorio", nameof(passwordHash))
+            : passwordHash;
+    }
 }

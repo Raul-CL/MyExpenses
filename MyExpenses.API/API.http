@@ -1,22 +1,113 @@
-@baseUrl = http://localhost:5250
+@baseUrl = https://localhost:7157
 
-### Listar categorías
-GET {{baseUrl}}/api/categories
+###############################################
+# AUTENTICACIÓN (sin token)
+# Ejecuta primero "login": las demás peticiones usan su token
+###############################################
 
-### Consultar una categoría
-GET {{baseUrl}}/api/categories/18
-
-### Crear una categoría
-POST {{baseUrl}}/api/categories
+# @name login
+POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
 {
-  "name": "",
+  "email": "raul.corral@myexpenses.com",
+  "password": "MiClaveSegura123"
+}
+
+### Login con mayúsculas
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "RAUL.CORRAL@MyExpenses.com",
+  "password": "MiClaveSegura123"
+}
+
+### Contraseña incorrecta (401)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "raul.corral@myexpenses.com",
+  "password": "otra"
+}
+
+### Correo no registrado (401)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "nadie@myexpenses.com",
+  "password": "MiClaveSegura123"
+}
+
+### Sin contraseña (400)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "raul.corral@myexpenses.com",
+  "password": ""
+}
+
+### Registrar usuario
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Raúl",
+  "email": "Raul.Corral@MyExpenses.com",
+  "password": "MiClaveSegura123"
+}
+
+### Correo duplicado (409)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Otro",
+  "email": "raul.corral@myexpenses.com",
+  "password": "OtraClave123"
+}
+
+### Contraseña corta (400)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Prueba",
+  "email": "prueba@myexpenses.com",
+  "password": "123"
+}
+
+###############################################
+# CATEGORÍAS (con token)
+###############################################
+
+### Sin token (401)
+GET {{baseUrl}}/api/categories
+
+### Listar categorías
+GET {{baseUrl}}/api/categories
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Consultar una categoría
+GET {{baseUrl}}/api/categories/18
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Crear una categoría
+POST {{baseUrl}}/api/categories
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Mascotas",
   "description": "Comida y veterinario"
 }
 
-### Crear un duplicado
+### Crear un duplicado (409)
 POST {{baseUrl}}/api/categories
+Authorization: Bearer {{login.response.body.$.accessToken}}
 Content-Type: application/json
 
 {
@@ -24,8 +115,9 @@ Content-Type: application/json
   "description": "Repetida"
 }
 
-### Crear sin nombre
+### Crear sin nombre (400)
 POST {{baseUrl}}/api/categories
+Authorization: Bearer {{login.response.body.$.accessToken}}
 Content-Type: application/json
 
 {
@@ -35,6 +127,7 @@ Content-Type: application/json
 
 ### Editar una categoría
 PUT {{baseUrl}}/api/categories/18
+Authorization: Bearer {{login.response.body.$.accessToken}}
 Content-Type: application/json
 
 {
@@ -44,21 +137,48 @@ Content-Type: application/json
 
 ### Borrar una categoría
 DELETE {{baseUrl}}/api/categories/18
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###############################################
+# MOVIMIENTOS (con token)
+###############################################
 
 ### Todos los movimientos
 GET {{baseUrl}}/api/movements
+Authorization: Bearer {{login.response.body.$.accessToken}}
 
 ### Gastos de comida
 GET {{baseUrl}}/api/movements?categoryId=1&movementType=2
+Authorization: Bearer {{login.response.body.$.accessToken}}
 
 ### Primera página de 3
 GET {{baseUrl}}/api/movements?page=1&pageSize=3
+Authorization: Bearer {{login.response.body.$.accessToken}}
 
 ### Segunda página de 3
 GET {{baseUrl}}/api/movements?page=2&pageSize=3
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###############################################
+# REPORTES (con token)
+###############################################
 
 ### Resumen de noviembre
 GET {{baseUrl}}/api/reports/monthly-summary?year=2026&month=11
+Authorization: Bearer {{login.response.body.$.accessToken}}
 
-### Mes inválido
+### Mes inválido (400)
 GET {{baseUrl}}/api/reports/monthly-summary?year=2026&month=13
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### CORS: preflight desde Angular (permitido)
+OPTIONS {{baseUrl}}/api/categories
+Origin: http://localhost:4200
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+
+### CORS: preflight desde otro sitio (no permitido)
+OPTIONS {{baseUrl}}/api/categories
+Origin: http://sitio-malicioso.com
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
